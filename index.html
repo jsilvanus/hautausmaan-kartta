@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hautausmaan kartta — Demo</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:16px}
+    .layout{display:grid;grid-template-columns:1fr 420px;gap:16px;align-items:start}
+    .panel{border:1px solid #ddd;padding:12px;border-radius:8px;background:#fff}
+    h2{margin-top:0}
+    #inline-map{height:480px;width:100%;}
+    .mock-list{font-size:14px}
+    .controls-row{display:flex;gap:8px;align-items:center}
+    .note{color:#555;font-size:13px}
+  </style>
+</head>
+<body>
+  <h1>Hautausmaan kartta — Demo page</h1>
+  <p class="note">This demo includes an inline map and a modal map. The dropdown is generated from the SVG and highlights areas on selection.</p>
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <h2>Inline mode</h2>
+        <p class="note">Map and controls are rendered inside the page (left).</p>
+        <div id="inline-map" aria-label="Inline map container"></div>
+      </div>
+      <div style="height:16px"></div>
+      <div class="panel">
+        <h2>Modal mode</h2>
+        <p class="note">Click the button (added to page by the demo) to open the map in a modal. The same dropdown & highlighting works there.</p>
+        <div class="controls-row">
+          <button id="dummy-btn" disabled>Open map (modal button will be added)</button>
+        </div>
+      </div>
+    </div>
+    <aside class="panel">
+      <h2>Mock data</h2>
+      <div class="mock-list">
+        <strong>Latest burials</strong>
+        <ul>
+          <li>Anna Virtanen — Osasto 3</li>
+          <li>Matti Meikäläinen — Osasto 12</li>
+          <li>Liisa Laine — Osasto I</li>
+          <li>Olli Korhonen — Alue: Kappeli</li>
+        </ul>
+        <strong>Contact</strong>
+        <p>Seurakunta — +358 123 4567</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="map-overlay.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      // Inline map: renders the image+svg overlay inside #inline-map
+      MapOverlay.init({
+        mode: 'inline',
+        container: '#inline-map',
+        svgPath: 'hautausmaa-kartta-v1-vectors.svg',
+        imagePath: 'hautausmaa-kartta-v1-image.jpg'
+      }).catch(console.error);
+
+      // Modal map: adds a button to open the map in a modal
+      MapOverlay.init({
+        mode: 'modal',
+        svgPath: 'hautausmaa-kartta-v1-vectors.svg',
+        imagePath: 'hautausmaa-kartta-v1-image.jpg',
+        buttonText: 'Open map (modal)'
+      }).catch(console.error);
+    });
+  </script>
+</body>
+</html>
